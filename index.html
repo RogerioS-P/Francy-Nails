@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Francy Nails</title>
+
+<!-- ÍCONES CORRIGIDOS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Fonte -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* VARIÁVEIS PREMIUM */
+:root{
+  --primary:#ff4fa8;
+  --primary-dark:#d63e8a;
+  --glass:rgba(255,255,255,0.55);
+  --shadow:0 6px 25px rgba(0,0,0,0.1);
+}
+
+body{
+  font-family:"Poppins",sans-serif;
+  background:linear-gradient(135deg,#ffe3f0,#ffffff,#ffd7eb);
+  color:#333;
+  overflow-x:hidden;
+  transition:.3s;
+  position: relative;
+}
+
+/* ✨ Partículas delicadas de brilho */
+.bg-stars{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  background-image:url('data:image/svg+xml;utf8,<svg width="4" height="4" viewBox="0 0 4 4" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="white"/></svg>');
+  background-size:4px 4px;
+  opacity:.08;
+  animation:stars 7s ease-in-out infinite alternate;
+}
+@keyframes stars{
+  from{ transform:translateY(0); opacity:.08; }
+  to{ transform:translateY(-12px); opacity:.13; }
+}
+
+/* ANIMAÇÃO GLOBAL */
+.fade-up{
+  opacity:0;
+  transform:translateY(25px);
+  animation:fadeUp .7s ease forwards;
+}
+@keyframes fadeUp{
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:60px 20px;
+}
+header h1{
+  font-size:3rem;
+  color:var(--primary-dark);
+  position:relative;
+}
+header p{
+  margin-top:10px;
+  font-size:1.1rem;
+  text-align:center;
+}
+
+/* TÍTULOS */
+section h2{
+  font-size:2rem;
+  color:var(--primary-dark);
+  margin-bottom:25px;
+  position:relative;
+}
+section h2::after{
+  content:"";
+  width:60px; height:4px;
+  background:var(--primary);
+  border-radius:4px;
+  display:block;
+  margin:8px auto 0;
+}
+
+/* SERVIÇOS */
+#servicos{
+  max-width:1100px;
+  margin:50px auto;
+  padding:0 20px;
+  text-align:center;
+}
+.servicos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.card{
+  background:var(--glass);
+  padding:20px;
+  border-radius:18px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 8px 25px rgba(255,90,170,0.35);
+}
+.card::after{
+  content:"";
+  position:absolute;
+  top:0; left:-120%;
+  width:80%; height:100%;
+  background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.5)50%,transparent 100%);
+  animation:shineMove 4s infinite;
+}
+@keyframes shineMove{
+  0%{ left:-120%; }
+  50%{ left:130%; }
+  100%{ left:130%; }
+}
+
+/* GALERIA */
+#galeria{
+  max-width:1100px;
+  margin:70px auto;
+  text-align:center;
+}
+.masonry{
+  column-count:3;
+  column-gap:18px;
+}
+.masonry img{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:18px;
+  break-inside:avoid;
+  transition:.3s;
+  box-shadow:0 0 12px rgba(0,0,0,0.25);
+}
+.masonry img:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 25px rgba(255,100,180,.6);
+}
+@media(max-width:768px){ .masonry{ column-count:2; } }
+@media(max-width:480px){ .masonry{ column-count:1; } }
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.85);
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:9999;
+}
+.lightbox-img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:18px;
+  animation:zoomIn .25s ease;
+}
+@keyframes zoomIn{
+  from{ transform:scale(0.7); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+.close-lightbox{
+  position:absolute;
+  top:25px; right:35px;
+  font-size:3rem; color:#fff;
+  cursor:pointer;
+}
+
+/* AGENDAMENTO */
+#agendamento{
+  max-width:700px;
+  margin:70px auto;
+  text-align:center;
+  padding:20px;
+}
+.form-container{
+  background:var(--glass);
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(255,100,180,.35);
+}
+.form-container input,
+.form-container select{
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border-radius:12px;
+  border:none;
+  font-size:1rem;
+  background:rgba(255,255,255,0.7);
+  transition:.3s;
+}
+.form-container input:focus,
+.form-container select:focus{
+  animation:pulse .4s ease-in-out;
+}
+@keyframes pulse{
+  50%{ transform:scale(1.03); }
+}
+.btn-agendar{
+  width:100%;
+  padding:15px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:1.2rem;
+  transition:.3s;
+}
+.btn-agendar:hover{
+  transform:scale(1.03);
+  opacity:.9;
+}
+
+/* WHATSAPP FLOAT */
+.btn-whatsapp{
+  position:fixed;
+  bottom:25px; right:25px;
+  width:60px; height:60px;
+  background:#25D366;
+  color:white;
+  font-size:2rem;
+  display:flex; justify-content:center; align-items:center;
+  border-radius:50%;
+  text-decoration:none;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+  transition:.3s;
+  z-index:999;
+}
+.btn-whatsapp:hover{ transform:scale(1.15); }
+
+/* DARK MODE */
+@media(prefers-color-scheme:dark){
+  body{
+    background:linear-gradient(135deg,#0d0d12,#16161f,#0f0f16);
+    color:#fff;
+  }
+  .form-container, .card{
+    background:rgba(255,255,255,0.07);
+  }
+  input,select{
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+  }
+  footer {
+  text-align:center;
+}
+}
+</style>
+</head>
+
+<header class="fade-up">
+  <h1>Francy Nails</h1>
+</header>
+
+<body>
+
+<div class="bg-stars"></div>
+
+<section id="servicos" class="fade-up">
+  <h2>Serviços</h2>
+  <div class="servicos-grid">
+    <div class="card"><h3>Mãos</h3><p>R$30</p></div>
+    <div class="card"><h3>Pés</h3><p>R$25</p></div>
+    <div class="card"><h3>Combo Mãos + Pés</h3><p>R$50</p></div>
+    <div class="card"><h3>Unhas em Gel</h3><p>R$100</p></div>
+    <div class="card"><h3>Unhas em Fibra</h3><p>R$110</p></div>
+  </div>
+</section>
+
+<section id="galeria" class="fade-up">
+  <h2>Galeria</h2>
+  <div class="masonry">
+    <img src="./imgs/">
+    <img src="./imgs/">
+    <img src="./imgs/">
+    <img src="./imgs/">
+  </div>
+</section>
+
+<div id="lightbox" class="lightbox">
+  <span class="close-lightbox">&times;</span>
+  <img id="lightboxImg" class="lightbox-img">
+</div>
+
+<section id="agendamento" class="fade-up">
+  <h2>Agende seu horário</h2>
+  <div class="form-container">
+    <form id="formAgendamento">
+      <input id="nome" type="text" placeholder="Seu nome" required>
+      <select id="servico" required>
+        <option value="">Selecione o serviço</option>
+        <option>Mãos</option>
+        <option>Pés</option>
+        <option>Combo</option>
+        <option>Unha em Gel</option>
+        <option>Unha em Fibra</option>
+      </select>
+      <input id="data" type="date" required>
+      <input id="horario" type="time" required>
+      <button class="btn-agendar" type="submit">Agendar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<a href="https://wa.me/5591981391658" target="_blank" class="btn-whatsapp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script>
+// LIGHTBOX
+const lb=document.getElementById("lightbox");
+const lbImg=document.getElementById("lightboxImg");
+
+document.querySelectorAll(".masonry img").forEach(img=>{
+  img.addEventListener("click",()=>{
+    lb.style.display="flex";
+    lbImg.src=img.src;
+  });
+});
+
+document.querySelector(".close-lightbox").onclick=()=> lb.style.display="none";
+lb.onclick=e=>{ if(e.target===lb) lb.style.display="none"; };
+
+// WHATSAPP AGENDAMENTO
+document.getElementById("formAgendamento").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const nome=document.getElementById("nome").value;
+  const servico=document.getElementById("servico").value;
+  const data=document.getElementById("data").value;
+  const horario=document.getElementById("horario").value;
+
+  const msg=`Olá! Gostaria de agendar:%0A👤 Nome: ${nome}%0A💅 Serviço: ${servico}%0A📅 Data: ${data}%0A⏰ Horário: ${horario}`;
+  window.open(`https://wa.me/5591981391658?text=${msg}`);
+});
+</script>
+
+</body>
+<footer class="fade-up">
+  <p><i class="bi bi-geo-alt"></i> Rua W-1, Vila Nazarena – Castanheira<br><i class="bi bi-whatsapp"></i> 91 98139-1658</p>
+</footer>
+</html>
